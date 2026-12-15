@@ -67,7 +67,12 @@ class CommandConfig(BaseConfig):
     def parse_args(self, cmdline_args):
         parser = argparse.ArgumentParser(description=urlwatch.__doc__,
                                          formatter_class=argparse.RawDescriptionHelpFormatter)
-        parser.add_argument('joblist', metavar='JOB', type=str, nargs="*", help='indexes or tags of job(s) to run, depending on --tags. If using indexes, they are as numbered according to the --list command. If none are specified, then all jobs will be run.')
+        parser.add_argument('joblist', metavar='JOB', type=str, nargs="*",
+                            help="""
+                            indexes or tags of job(s) to run, depending on --tags.
+                            If using indexes, they are as numbered according to the --list command.
+                            If none are specified, then all jobs will be run.
+                            """)
         parser.add_argument('--tags', action='store_true', help='Use tags instead of indexes to select jobs to run')
         parser.add_argument('--version', action='version', version='%(prog)s {}'.format(urlwatch.__version__))
         parser.add_argument('-v', '--verbose', action='store_true', help='show debug output')
