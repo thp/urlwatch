@@ -264,7 +264,8 @@ class UrlwatchCommand:
                 if num_moved:
                     print(f'Moved {num_moved} snapshots of "{old_loc}" to "{new_loc}"')
 
-        self.urlwatcher.urls_storage.save(self.urlwatcher.jobs)
+        if save:
+            self.urlwatcher.urls_storage.save(self.urlwatcher.jobs)
 
         return 0
 
