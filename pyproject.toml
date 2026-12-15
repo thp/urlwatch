@@ -89,7 +89,7 @@ packages = ["lib/urlwatch"]
 "share/urlwatch/examples" = "share/urlwatch/examples"
 
 [tool.ruff]
-line-length = 120
+line-length = 180
 src = ["lib"]
 
 [tool.ruff.lint]
