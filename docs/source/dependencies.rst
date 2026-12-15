@@ -51,7 +51,7 @@ Where ``<packagename>`` is one of the following:
 | `browser` job kind      | `playwright <https://github.com/microsoft/playwright-python>`__     |
 |                         | (since version 2.28)                                                |
 +-------------------------+---------------------------------------------------------------------+
-| Unit testing            | `pycodestyle <http://pycodestyle.pycqa.org/en/latest/>`__,          |
+| Unit testing            | `ruff <https://docs.astral.sh/ruff/>`__,                            |
 |                         | `docutils <https://docutils.sourceforge.io>`__,                     |
 +-------------------------+---------------------------------------------------------------------+
 | Documentation build     | `Sphinx <https://www.sphinx-doc.org/>`__                            |
