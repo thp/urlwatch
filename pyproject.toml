@@ -59,7 +59,6 @@ reporters = [
   "pushbullet.py",
   "matrix_client",
   "markdown2",
-  "aioxmpp",
 ]
 
 [project.scripts]
