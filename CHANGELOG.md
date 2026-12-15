@@ -20,6 +20,7 @@ The format mostly follows [Keep a Changelog](http://keepachangelog.com/en/1.0.0/
 - Remove EOL'd Python 3.8, 3.9 and 3.10 (new minimum requirement is Python 3.11), add Python 3.13, 3.14 and 3.15 testing
 - Commands that reference a job by index or url (such as testing filters and modifying jobs) can now also reference by name (#846 by jamstah)
 - Changed unit testing / linting to use `ruff` instead of `pycodestyle`; CI now uses `uv` for dependency installs
+- The XMPP reporter is now marked as deprecated (the release version of `aioxmpp` being incompatible with Python >= 3.13)
 
 ### Fixed
 

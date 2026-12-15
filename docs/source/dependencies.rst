@@ -70,7 +70,8 @@ Where ``<packagename>`` is one of the following:
 | `ocr` filter            | `pytesseract <https://github.com/madmaze/pytesseract>`__ and        |
 |                         | `Pillow <https://python-pillow.org>`__ and Tesseract OCR)           |
 +-------------------------+---------------------------------------------------------------------+
-| XMPP reporter           |`aioxmpp <https://github.com/horazont/aioxmpp>`__                    |
+| XMPP reporter           | `aioxmpp <https://github.com/horazont/aioxmpp>`__, but this only    |
+|                         | works with Python <= 3.12 (see :ref:`aioxmpp-deprecated`).          |
 +-------------------------+---------------------------------------------------------------------+
 | `jq` filter             | `jq <https://github.com/mwilliamson/jq.py>`__                       |
 +-------------------------+---------------------------------------------------------------------+
