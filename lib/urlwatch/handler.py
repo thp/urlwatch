@@ -77,7 +77,7 @@ class JobState(object):
     def __exit__(self, exc_type, exc_value, traceback):
         try:
             self.job.main_thread_exit()
-        except Exception as ex:
+        except Exception:
             # We don't want exceptions from releasing resources to override job run results
             logger.warning('Exception while releasing resources for job: %r', self.job, exc_info=True)
 

@@ -49,7 +49,7 @@ class TrackSubClasses(type):
 
     def __init__(cls, name, bases, namespace):
         for base in bases:
-            if base == object:
+            if base is object:
                 continue
 
             for attr in ('__required__', '__optional__'):
@@ -62,7 +62,7 @@ class TrackSubClasses(type):
                 setattr(cls, attr, new_value)
 
         for base in bases:
-            if base == object:
+            if base is object:
                 continue
 
             if hasattr(cls, '__kind__'):
