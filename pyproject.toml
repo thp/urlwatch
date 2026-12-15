@@ -41,7 +41,6 @@ dev = [
     "ruff",
     "build",
     "twine",
-    "pycodestyle==2.14.0",
     "docutils",
 ]
 
@@ -95,6 +94,3 @@ src = ["lib"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
-
-[tool.pycodestyle]
-max-line-length = 120

@@ -5,3 +5,4 @@ build
 venv/
 dist/
 *.egg
+/uv.lock
