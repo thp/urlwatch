@@ -7,7 +7,7 @@ name = "urlwatch"
 dynamic = ["version"]
 description = "urlwatch monitors webpages for you"
 readme = { file = "README.md", content-type = "text/markdown" }
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = { file = "COPYING" }
 authors = [
   { name = "Thomas Perl", email = "m@thp.io" }
