@@ -1,7 +1,7 @@
 import importlib
 
 from docutils.nodes import literal_block
-from docutils.parsers.rst import Directive, directives
+from docutils.parsers.rst import Directive
 
 
 def patch_subclasses(klass):

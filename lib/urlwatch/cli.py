@@ -37,6 +37,11 @@ import sys
 
 from platformdirs import PlatformDirs
 
+from urlwatch.command import UrlwatchCommand
+from urlwatch.config import CommandConfig
+from urlwatch.main import Urlwatch
+from urlwatch.storage import CacheMiniDBStorage, CacheRedisStorage, UrlsYaml, YamlConfigStorage
+
 pkgname = 'urlwatch'
 urlwatch_dir = os.path.expanduser(os.path.join('~', '.' + pkgname))
 urlwatch_cache_dir = PlatformDirs(pkgname).user_cache_dir
@@ -46,11 +51,6 @@ if not os.path.exists(urlwatch_dir):
 
 # Check if we are installed in the system already
 (prefix, bindir) = os.path.split(os.path.dirname(os.path.abspath(sys.argv[0])))
-
-from urlwatch.command import UrlwatchCommand
-from urlwatch.config import CommandConfig
-from urlwatch.main import Urlwatch
-from urlwatch.storage import YamlConfigStorage, CacheMiniDBStorage, CacheRedisStorage, UrlsYaml
 
 # Ignore SIGPIPE for stdout (see https://github.com/thp/urlwatch/issues/77)
 try:

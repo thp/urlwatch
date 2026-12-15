@@ -1,9 +1,10 @@
-import os
 import logging
-import yaml
-from urlwatch.filters import FilterBase
+import os
 
 import pytest
+import yaml
+
+from urlwatch.filters import FilterBase
 
 logger = logging.getLogger(__name__)
 

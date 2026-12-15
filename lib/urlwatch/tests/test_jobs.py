@@ -1,9 +1,9 @@
-from urlwatch.jobs import BrowserHttpError, BrowserJob, JobBase
-from urlwatch.tests import utils
-
 import contextlib
 
 import pytest
+
+from urlwatch.jobs import BrowserHttpError, JobBase
+from urlwatch.tests import utils
 
 
 @pytest.mark.parametrize('status_code, error_expected', [

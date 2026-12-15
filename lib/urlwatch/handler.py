@@ -29,15 +29,15 @@
 
 
 import datetime
-import logging
-import time
-import traceback
-import tempfile
 import difflib
+import email.utils
+import logging
 import os
 import shlex
 import subprocess
-import email.utils
+import tempfile
+import time
+import traceback
 
 from .filters import FilterBase
 from .jobs import NotModifiedError

@@ -32,8 +32,8 @@ import logging
 import os
 
 from .handler import Report
-from .worker import run_jobs
 from .util import import_module_from_source
+from .worker import run_jobs
 
 logger = logging.getLogger(__name__)
 

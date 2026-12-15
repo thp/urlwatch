@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 
-from setuptools import setup
-
 import os
 import re
 import sys
+
+from setuptools import setup
 
 with open(os.path.join('lib', 'urlwatch', '__init__.py')) as f:
     main_py = f.read()

@@ -36,7 +36,7 @@ import os
 import re
 import subprocess
 import textwrap
-from typing import Iterable, Optional, Set, FrozenSet, Sequence
+from typing import FrozenSet, Iterable, Optional, Set
 
 import requests
 from requests.packages.urllib3.exceptions import InsecureRequestWarning

@@ -1,21 +1,17 @@
-import sys
-from glob import glob
-
-from urlwatch.jobs import UrlJob, JobBase, ShellJob
-from urlwatch.storage import UrlsYaml, UrlsTxt
-from urlwatch.tests import utils
-
 import contextlib
-import pytest
-
-import tempfile
 import os
+import sys
+import tempfile
+
+import pytest
 
 from urlwatch import storage
 from urlwatch.config import CommandConfig
 from urlwatch.handler import JobState
-from urlwatch.storage import YamlConfigStorage, CacheMiniDBStorage
+from urlwatch.jobs import JobBase, ShellJob, UrlJob
 from urlwatch.main import Urlwatch
+from urlwatch.storage import CacheMiniDBStorage, UrlsTxt, UrlsYaml, YamlConfigStorage
+from urlwatch.tests import utils
 from urlwatch.util import import_module_from_source
 
 root = os.path.join(os.path.dirname(__file__), '..', '..', '..')

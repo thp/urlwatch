@@ -28,29 +28,27 @@
 # THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-import re
-import logging
-import itertools
-import os
-import html.parser
-import hashlib
-import json
-import yaml
-import sys
-import subprocess
-import io
 import csv
-
+import hashlib
+import html.parser
+import io
+import itertools
+import json
+import logging
+import os
+import re
+import subprocess
+import sys
 from enum import Enum
+from xml.dom import minidom
+
+import yaml
 from lxml import etree
 from lxml.cssselect import CSSSelector
 
-from xml.dom import minidom
-
-from .util import TrackSubClasses, import_module_from_source
-
 from .html2txt import html2text
 from .ical2txt import ical2text
+from .util import TrackSubClasses, import_module_from_source
 
 try:
     from bs4 import BeautifulSoup
