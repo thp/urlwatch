@@ -28,10 +28,10 @@
 # THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-import smtplib
 import getpass
-import subprocess
 import logging
+import smtplib
+import subprocess
 
 try:
     import keyring

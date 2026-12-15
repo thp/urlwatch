@@ -28,20 +28,21 @@
 # THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
+import datetime
 import logging
 import os
 import shutil
 import sys
-import requests
 import traceback
-import datetime
+
+import requests
 
 from .filters import FilterBase
 from .handler import JobState, Report
 from .jobs import JobBase, UrlJob
+from .mailer import have_password, set_password
 from .reporters import ReporterBase
 from .util import atomic_rename, edit_file, import_module_from_source
-from .mailer import set_password, have_password
 from .xmpp import xmpp_have_password, xmpp_set_password
 
 logger = logging.getLogger(__name__)

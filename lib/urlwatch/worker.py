@@ -29,9 +29,9 @@
 
 
 import concurrent.futures
-import logging
-import difflib
 import contextlib
+import difflib
+import logging
 
 from .handler import JobState
 from .jobs import NotModifiedError

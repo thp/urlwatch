@@ -28,17 +28,17 @@
 # THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-import os
-import stat
-import copy
-import platform
 import collections
+import copy
+import logging
+import os
+import platform
+import shutil
+import stat
 from abc import ABCMeta, abstractmethod
 
-import shutil
-import yaml
 import minidb
-import logging
+import yaml
 
 try:
     import msgpack
@@ -55,9 +55,9 @@ try:
 except ImportError:
     pwd = None
 
-from .util import atomic_rename, edit_file
-from .jobs import JobBase, UrlJob, ShellJob
 from .filters import FilterBase
+from .jobs import JobBase, ShellJob, UrlJob
+from .util import atomic_rename, edit_file
 
 logger = logging.getLogger(__name__)
 

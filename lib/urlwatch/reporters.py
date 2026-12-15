@@ -28,23 +28,23 @@
 
 
 import asyncio
-from collections.abc import Mapping
 import difflib
-import re
 import email.utils
+import functools
+import html
 import itertools
 import logging
+import re
+import subprocess
 import sys
 import time
-import html
-import functools
-import subprocess
+from collections.abc import Mapping
 
 import requests
 
 import urlwatch
-from .mailer import SMTPMailer
-from .mailer import SendmailMailer
+
+from .mailer import SendmailMailer, SMTPMailer
 from .util import TrackSubClasses, chunkstring
 from .xmpp import XMPP
 

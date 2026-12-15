@@ -1,6 +1,6 @@
-from urlwatch.util import chunkstring, should_ignore_http_code
-
 import pytest
+
+from urlwatch.util import chunkstring, should_ignore_http_code
 
 TESTDATA = [
     # Numbering for just one item doesn't add the numbers

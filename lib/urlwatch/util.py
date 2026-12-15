@@ -28,13 +28,13 @@
 # THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
+import importlib.machinery
+import importlib.util
 import logging
 import os
 import platform
-import subprocess
 import shlex
-import importlib.machinery
-import importlib.util
+import subprocess
 import sys
 
 logger = logging.getLogger(__name__)

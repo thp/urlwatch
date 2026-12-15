@@ -1,12 +1,11 @@
+import os
+
+import docutils.frontend
 import docutils.nodes
 import docutils.parsers.rst
 import docutils.utils
-import docutils.frontend
-
-import os
-import yaml
 import pytest
-
+import yaml
 
 from urlwatch.filters import FilterBase
 

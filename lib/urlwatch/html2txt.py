@@ -28,10 +28,10 @@
 # THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-import re
-import os
-import subprocess
 import logging
+import os
+import re
+import subprocess
 
 logger = logging.getLogger(__name__)
 
