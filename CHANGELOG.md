@@ -28,6 +28,10 @@ The format mostly follows [Keep a Changelog](http://keepachangelog.com/en/1.0.0/
 - Fix `TypeError` when jobs don't have tags (#843 by Maxime Werlen)
 - Fix `ResourceWarning` when running non-reporting commands (#865, reported by Hanno Böck)
 
+### Removed
+
+- Removed unmaintained `Dockerfile`
+
 ## [2.29] -- 2024-10-28
 
 ### Added
