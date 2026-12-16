@@ -32,7 +32,7 @@ The format mostly follows [Keep a Changelog](http://keepachangelog.com/en/1.0.0/
 ### Removed
 
 - Removed unmaintained `Dockerfile`
-- Removed `setup.py` and `setup.cfg` in favor of `pyproject.toml`
+- Removed `setup.py`, `setup.cfg` and `requirements.txt` in favor of `pyproject.toml`
 
 ## [2.29] -- 2024-10-28
 
