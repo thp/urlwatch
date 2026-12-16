@@ -11,10 +11,16 @@ urlwatch [options] [JOB ...]
 Description
 -----------
 
-urlwatch is intended to help you watch changes in webpages and get
-notified (via e-mail, in your terminal or through various third party
-services) of any changes. The change notification will include the URL
-that has changed and a unified diff of what has changed.
+urlwatch monitors changes in webpages for you.
+
+It can notify you of changes via various methods like e-mail,
+push notifications, messengers, chats and web hooks.
+
+The change notification will include the URL that has
+changed and a summary (unified diff) of what has changed.
+
+Pages can be filtered before and after comparing to only
+watch the parts of web pages you are interested in.
 
 See :manpage:`urlwatch-intro(7)` for a quick start guide and tutorial,
 and :manpage:`urlwatch-cookbook(7)` for usage recipes and tricks.
