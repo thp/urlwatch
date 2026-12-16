@@ -103,7 +103,7 @@ class ReporterBase(object, metaclass=TrackSubClasses):
                                                       version=urlwatch.__version__,
                                                       copyright=urlwatch.__copyright__),
             'Website: {url}'.format(url=urlwatch.__url__),
-            'Support urlwatch development: https://github.com/sponsors/thp',
+            'Buy me a coffee: https://ko-fi.com/thpx86',
             'watched {total} URLs in {duration} seconds'.format(
                 total=self.job_count_total,
                 duration=self.duration.seconds),
