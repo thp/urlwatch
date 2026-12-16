@@ -258,13 +258,17 @@ class HtmlReporter(ReporterBase):
         </html>
         """)
 
-    def _diff_to_html(self, unified_diff):
+    def _diff_to_html(self, unified_diff, *, escape_html=False):
         result = unified_diff
         diff_mapping = {'+': 'unified_add', '-': 'unified_sub'}
 
-        result = re.sub(r'^([-+]).*$', lambda x: '<span class="' + diff_mapping[x.group(1)] + '">' + x.group(0) + '</span>', result, flags=re.MULTILINE)
-        result = re.sub(WDIFF_ADDED_RE, lambda x: '<span class="diff_add">' + x.group(0) + '</span>', result, flags=re.MULTILINE + re.DOTALL)
-        result = re.sub(WDIFF_REMOVED_RE, lambda x: '<span class="diff_sub">' + x.group(0) + '</span>', result, flags=re.MULTILINE + re.DOTALL)
+        wrap = '<span class="{style}">{line}</span>'
+        if escape_html:
+            wrap = SafeHtml(wrap)
+
+        result = re.sub(r'^([-+]).*$', lambda x: wrap.format(line=x.group(0), style=diff_mapping[x.group(1)]), result, flags=re.MULTILINE)
+        result = re.sub(WDIFF_ADDED_RE, lambda x: wrap.format(line=x.group(0), style="diff_add"), result, flags=re.MULTILINE + re.DOTALL)
+        result = re.sub(WDIFF_REMOVED_RE, lambda x: wrap.format(line=x.group(0), style="diff_sub"), result, flags=re.MULTILINE + re.DOTALL)
 
         return str(SafeHtml('<span class="unified_nor">' + result + '</span>')).splitlines()
 
@@ -285,10 +289,10 @@ class HtmlReporter(ReporterBase):
             return SafeHtml(html_diff.make_table(job_state.old_data.splitlines(keepends=True),
                                                  job_state.new_data.splitlines(keepends=True),
                                                  timestamp_old, timestamp_new, True, 3))
-        elif difftype == 'unified':
+        elif difftype in ('unified', 'unified-unescaped'):
             return ''.join((
                 '<pre>',
-                '\n'.join(self._diff_to_html(job_state.get_diff())),
+                '\n'.join(self._diff_to_html(job_state.get_diff(), escape_html=(difftype == 'unified'))),
                 '</pre>',
             ))
         else:

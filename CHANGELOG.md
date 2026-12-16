@@ -21,6 +21,8 @@ The format mostly follows [Keep a Changelog](http://keepachangelog.com/en/1.0.0/
 - Commands that reference a job by index or url (such as testing filters and modifying jobs) can now also reference by name (#846 by jamstah)
 - Changed unit testing / linting to use `ruff` instead of `pycodestyle`; CI now uses `uv` for dependency installs
 - The XMPP reporter is now marked as deprecated (the release version of `aioxmpp` being incompatible with Python >= 3.13)
+- HTML reporter diff type `unified` mode now escapes HTML by default; use `unified-unescaped` to enable
+  the previous behavior of allowing inline HTML styling to be rendered in the HTML report e-mail
 
 ### Fixed
 

@@ -86,7 +86,7 @@ DEFAULT_CONFIG = {
         },
 
         'html': {
-            'diff': 'unified',  # "unified" or "table"
+            'diff': 'unified',
             'separate': False,
         },
 
