@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Convenience script to run urlwatch from a Git checkout
 # This is NOT the script that gets installed as part of "pip install",
-# for that see the definition of "entry_points" in setup.py.
+# for that see the "[project.scripts]" section in pyproject.toml
 
 
 import os

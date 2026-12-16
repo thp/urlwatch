@@ -2,7 +2,12 @@
 # Update man pages from source
 # 2022-03-15 Thomas Perl
 
-VERSION=$(python3 setup.py --version)
+VERSION=$(python3 -m hatchling version)
+
+if [ "$VERSION" = "" ]; then
+    echo "Failed to determine version via Hatchling"
+    exit 1
+fi
 
 set -e
 
