@@ -4,16 +4,16 @@ Deprecated Features
 As features are deprecated and cleaned up, they are documented
 here with steps to update your configuration for replacements.
 
-``treat_new_as_changed`` job option (since UNRELEASED)
-------------------------------------------------------
+``treat_new_as_changed`` job option (since 2.30)
+------------------------------------------------
 
 Job option ``treat_new_as_changed`` is replaced by reporter option ``report_new``.
 
 
 .. _aioxmpp-deprecated:
 
-XMPP reporter (since UNRELEASED)
---------------------------------
+XMPP reporter (since 2.30)
+--------------------------
 
 The latest ``aioxmpp`` release is from 2023-02-05. It still requires an old ``lxml``
 version (< 5.0.0), but those versions (tested with 4.9.4) are incompatible with

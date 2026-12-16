@@ -1,4 +1,5 @@
-.\" Man page generated from reStructuredText.
+.\" Man page generated from reStructuredText
+.\" by the Docutils 0.22.4 manpage writer.
 .
 .
 .nr rst2man-indent-level 0
@@ -27,10 +28,12 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "URLWATCH-INTRO" "7" "Oct 28, 2024" "urlwatch " "urlwatch  Documentation"
+.TH "URLWATCH-INTRO" "7" "Dec 16, 2026" "" "urlwatch"
 .SH NAME
 urlwatch-intro \- Introduction to basic urlwatch usage
 .SH QUICK START
+.sp
+First, install urlwatch by following Installation \%<>\&. Once installed:
 .INDENT 0.0
 .IP 1. 3
 Run \fBurlwatch\fP once to migrate your old data or start fresh
@@ -43,20 +46,20 @@ Add \fBurlwatch\fP to your crontab (\fBcrontab \-e\fP) to monitor webpages perio
 .UNINDENT
 .sp
 The checking interval is defined by how often you run \fBurlwatch\fP\&. You
-can use e.g.\ \fI\%crontab.guru\fP <\fBhttps://crontab.guru\fP> to figure out the
+can use e.g.\ crontab.guru \%<https://\:crontab\:.guru> to figure out the
 schedule expression for the checking interval, we recommend not more
 often than 30 minutes (this would be \fB*/30 * * * *\fP). If you have
-never used cron before, check out the \fI\%crontab command
-help\fP <\fBhttps://www.computerhope.com/unix/ucrontab.htm\fP>\&.
+never used cron before, check out the crontab command
+help \%<https://\:www\:.computerhope\:.com/\:unix/\:ucrontab\:.htm>\&.
 .sp
-On Windows, \fBcron\fP is not installed by default. Use the \fI\%Windows Task
-Scheduler\fP <\fBhttps://en.wikipedia.org/wiki/Windows_Task_Scheduler\fP>
-instead, or see \fI\%this StackOverflow
-question\fP <\fBhttps://stackoverflow.com/q/132971/1047040\fP> for
+On Windows, \fBcron\fP is not installed by default. Use the Windows Task
+Scheduler \%<https://\:en\:.wikipedia\:.org/\:wiki/\:Windows_Task_Scheduler>
+instead, or see this StackOverflow
+question \%<https://\:stackoverflow\:.com/\:q/\:132971/\:1047040> for
 alternatives.
 .SH HOW IT WORKS
 .sp
-Every time you run \fBurlwatch(1)\fP, it:
+Every time you run \fBurlwatch(1) \%<https://\:manpages\:.debian\:.org/\:urlwatch(1)>\fP, it:
 .INDENT 0.0
 .IP \(bu 2
 retrieves the output of each job and filters it
@@ -70,19 +73,17 @@ text reporter, e\-mail reporter, ...) to notify you of the changes
 .sp
 Each website or shell command to be monitored constitutes a \(dqjob\(dq.
 .sp
-The instructions for each such job are contained in a config file in the \fI\%YAML
-format\fP <\fBhttps://yaml.org/spec/\fP>\&. If you have more than one job, you separate them with a line
+The instructions for each such job are contained in a config file in the YAML
+format \%<https://\:yaml\:.org/\:spec/>\&. If you have more than one job, you separate them with a line
 containing only \fB\-\-\-\fP\&.
 .sp
 You can edit the job and filter configuration file using:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 urlwatch \-\-edit
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -91,11 +92,9 @@ variable in your shell, for example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 export EDITOR=/bin/nano
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -118,10 +117,10 @@ Each job can have an optional \fBname\fP key to define a user\-visible name for 
 .sp
 You can then use optional keys to finely control various job\(aqs parameters.
 .sp
-See \fBurlwatch\-jobs(5)\fP for detailed information on job configuration.
+See \fBurlwatch\-jobs(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-jobs(5)>\fP for detailed information on job configuration.
 .SS Filters
 .sp
-You may use the \fBfilter\fP key to select one or more \fI\%Filters\fP to apply to
+You may use the \fBfilter\fP key to select one or more Filters \%<> to apply to
 the data after it is retrieved, for example to:
 .INDENT 0.0
 .IP \(bu 2
@@ -150,8 +149,7 @@ them:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 name: \(dqSample urlwatch job definition\(dq
 url: \(dqhttps://example.dummy/\(dq
 https_proxy: \(dqhttp://dummy.proxy/\(dq
@@ -170,26 +168,23 @@ filter:
   \- grep: \(dqlines I care about\(dq
   \- sort:
 \-\-\-
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
-See \fBurlwatch\-filters(5)\fP for detailed information on filter configuration.
+See \fBurlwatch\-filters(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-filters(5)>\fP for detailed information on filter configuration.
 .SH REPORTERS
 .sp
 \fIurlwatch\fP can be configured to do something with its report besides
 (or in addition to) the default of displaying it on the console.
 .sp
-\fI\%Reporters\fP are configured in the global configuration file:
+Reporters \%<> are configured in the global configuration file:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 urlwatch \-\-edit\-config
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -219,16 +214,15 @@ email using \fBmailgun\fP
 \fBshell\fP
 .UNINDENT
 .sp
-See \fBurlwatch\-reporters(5)\fP for reporter configuration options.
+See \fBurlwatch\-reporters(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-reporters(5)>\fP for reporter configuration options.
 .SH SEE ALSO
 .sp
-\fBurlwatch(1)\fP,
-\fBurlwatch\-jobs(5)\fP,
-\fBurlwatch\-filters(5)\fP,
-\fBurlwatch\-config(5)\fP,
-\fBurlwatch\-reporters(5)\fP,
-\fBcron(8)\fP
-.SH COPYRIGHT
-2024 Thomas Perl
-.\" Generated by docutils manpage writer.
-.
+\fBurlwatch(1) \%<https://\:manpages\:.debian\:.org/\:urlwatch(1)>\fP,
+\fBurlwatch\-jobs(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-jobs(5)>\fP,
+\fBurlwatch\-filters(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-filters(5)>\fP,
+\fBurlwatch\-config(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-config(5)>\fP,
+\fBurlwatch\-reporters(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-reporters(5)>\fP,
+\fBcron(8) \%<https://\:manpages\:.debian\:.org/\:cron(8)>\fP
+.SH Copyright
+2026 Thomas Perl
+.\" End of generated man page.

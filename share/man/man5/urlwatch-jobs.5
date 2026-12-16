@@ -1,4 +1,5 @@
-.\" Man page generated from reStructuredText.
+.\" Man page generated from reStructuredText
+.\" by the Docutils 0.22.4 manpage writer.
 .
 .
 .nr rst2man-indent-level 0
@@ -27,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "URLWATCH-JOBS" "5" "Oct 28, 2024" "urlwatch " "urlwatch  Documentation"
+.TH "URLWATCH-JOBS" "5" "Dec 16, 2026" "" "urlwatch"
 .SH NAME
 urlwatch-jobs \- Job types and configuration for urlwatch
 .SH SYNOPSIS
@@ -35,7 +36,7 @@ urlwatch-jobs \- Job types and configuration for urlwatch
 urlwatch \-\-edit
 .SH DESCRIPTION
 .sp
-Jobs are the kind of things that \fBurlwatch(1)\fP can monitor.
+Jobs are the kind of things that \fBurlwatch(1) \%<https://\:manpages\:.debian\:.org/\:urlwatch(1)>\fP can monitor.
 .sp
 The list of jobs to run are contained in the configuration file \fBurls.yaml\fP,
 accessed with the command \fBurlwatch \-\-edit\fP, each separated by a line
@@ -47,11 +48,9 @@ While optional, it is recommended that each job starts with a \fBname\fP entry:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 name: \(dqThis is a human\-readable name/label of the job\(dq
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -62,12 +61,10 @@ This is the main job type \-\- it retrieves a document from a web server:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 name: \(dqurlwatch homepage\(dq
 url: \(dqhttps://thp.io/2008/urlwatch/\(dq
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -80,7 +77,7 @@ Required keys:
 Job\-specific optional keys:
 .INDENT 0.0
 .IP \(bu 2
-\fBcookies\fP: Cookies to send with the request (see \fI\%Advanced Topics\fP)
+\fBcookies\fP: Cookies to send with the request (see Advanced Topics \%<#\:advanced-topics>)
 .IP \(bu 2
 \fBmethod\fP: HTTP method to use (default: \fBGET\fP)
 .IP \(bu 2
@@ -92,25 +89,25 @@ Job\-specific optional keys:
 .IP \(bu 2
 \fBignore_cached\fP: Do not use cache control (ETag/Last\-Modified) values (true/false)
 .IP \(bu 2
-\fBhttp_proxy\fP: Proxy server to use for HTTP requests (might be \fI\%http://\fP or socks5://)
+\fBhttp_proxy\fP: Proxy server to use for HTTP requests (might be \%<http://> or socks5://)
 .IP \(bu 2
-\fBhttps_proxy\fP: Proxy server to use for HTTPS requests (might be \fI\%http://\fP or socks5://)
+\fBhttps_proxy\fP: Proxy server to use for HTTPS requests (might be \%<http://> or socks5://)
 .IP \(bu 2
 \fBheaders\fP: HTTP header to send along with the request
 .IP \(bu 2
-\fBencoding\fP: Override the character encoding from the server (see \fI\%Advanced Topics\fP)
+\fBencoding\fP: Override the character encoding from the server (see Advanced Topics \%<#\:advanced-topics>)
 .IP \(bu 2
-\fBtimeout\fP: Override the default socket timeout (see \fI\%Advanced Topics\fP)
+\fBtimeout\fP: Override the default socket timeout (see Advanced Topics \%<#\:advanced-topics>)
 .IP \(bu 2
-\fBignore_connection_errors\fP: Ignore (temporary) connection errors (see \fI\%Advanced Topics\fP)
+\fBignore_connection_errors\fP: Ignore (temporary) connection errors (see Advanced Topics \%<#\:advanced-topics>)
 .IP \(bu 2
-\fBignore_http_error_codes\fP: List of HTTP errors to ignore (see \fI\%Advanced Topics\fP)
+\fBignore_http_error_codes\fP: List of HTTP errors to ignore (see Advanced Topics \%<#\:advanced-topics>)
 .IP \(bu 2
 \fBignore_timeout_errors\fP: Do not report errors when the timeout is hit
 .IP \(bu 2
-\fBignore_too_many_redirects\fP: Ignore redirect loops (see \fI\%Advanced Topics\fP)
+\fBignore_too_many_redirects\fP: Ignore redirect loops (see Advanced Topics \%<#\:advanced-topics>)
 .IP \(bu 2
-\fBignore_incomplete_reads\fP: Ignore incomplete HTTP responses (see \fI\%Advanced Topics\fP)
+\fBignore_incomplete_reads\fP: Ignore incomplete HTTP responses (see Advanced Topics \%<#\:advanced-topics>)
 .UNINDENT
 .sp
 (Note: \fBurl\fP implies \fBkind: url\fP)
@@ -120,17 +117,15 @@ This job type is a resource\-intensive variant of \(dqURL\(dq to handle web page
 require JavaScript to render the content being monitored.
 .sp
 The optional \fIplaywright\fP package must be installed in order to run Browser jobs
-(see \fI\%Dependencies\fP). You will also need to install the browsers using
-\fBplaywright install\fP (see \fI\%Playwright Installation\fP <\fBhttps://playwright.dev/python/docs/intro\fP> for details).
+(see Dependencies \%<#\:dependencies>). You will also need to install the browsers using
+\fBplaywright install\fP (see Playwright Installation \%<https://\:playwright\:.dev/\:python/\:docs/\:intro> for details).
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 name: \(dqA page with JavaScript\(dq
 navigate: \(dqhttps://example.org/\(dq
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -144,19 +139,24 @@ Job\-specific optional keys:
 .INDENT 0.0
 .IP \(bu 2
 \fBwait_until\fP: Either \fBload\fP, \fBdomcontentloaded\fP, \fBnetworkidle\fP, or
-\fBcommit\fP (see \fI\%Advanced Topics\fP)
+\fBcommit\fP (see Advanced Topics \%<#\:advanced-topics>)
 .IP \(bu 2
 \fBwait_for\fP: A CSS or XPath selector based on the
-: \fI\%https://playwright.dev/python/docs/locators#locate\-by\-css\-or\-xpath\fP
+Playwright Locator: \%<https://\:playwright\:.dev/\:python/\:docs/\:locators#\:locate-by-css-or-xpath>
 spec. The job will wait for the default timeout of 30 seconds.
 .IP \(bu 2
 \fBuseragent\fP: \fBUser\-Agent\fP header used for requests (otherwise browser default is used)
 .IP \(bu 2
 \fBbrowser\fP:  Either \fBchromium\fP, \fBchrome\fP, \fBchrome\-beta\fP, \fBmsedge\fP,
 \fBmsedge\-beta\fP, \fBmsedge\-dev\fP, \fBfirefox\fP, \fBwebkit\fP (must be installed with \fBplaywright install\fP)
+.IP \(bu 2
+\fBexecutable_path\fP: Path to a custom browser executable to launch instead of the
+bundled Playwright build (for example a specific Firefox build); combine with \fBbrowser\fP
+.IP \(bu 2
+\fBignore_http_error_codes\fP: List of HTTP errors to ignore (see Advanced Topics \%<#\:advanced-topics>)
 .UNINDENT
 .sp
-Because this job uses \fI\%Playwright\fP <\fBhttps://playwright.dev/python/\fP> to
+Because this job uses Playwright \%<https://\:playwright\:.dev/\:python/> to
 render the page in a headless browser instance, it uses massively more resources
 than a \(dqURL\(dq job. Use it only on pages where \fBurl\fP does not return the correct
 results. In many cases, instead of using a \(dqBrowser\(dq job, you can use the output
@@ -172,12 +172,10 @@ scripts that query external devices (RPi GPIO), etc...
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 name: \(dqWhat is in my Home Directory?\(dq
 command: \(dqls \-al ~\(dq
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -219,15 +217,13 @@ even though the script exits with exit code 0:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 command: |
   echo \(dqNormal standard output.\(dq
   echo \(dqSomething goes to stderr, which makes this job fail.\(dq 1>&2
   exit 0
 stderr: fail
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -235,14 +231,12 @@ On the other hand, if you want to diff both stdout and stderr of the job, use th
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 command: |
   echo \(dqAn important line on stdout.\(dq
   echo \(dqAnother important line on stderr.\(dq 1>&2
 stderr: stdout
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SH OPTIONAL KEYS FOR ALL JOB TYPES
@@ -252,15 +246,13 @@ stderr: stdout
 .IP \(bu 2
 \fBtags\fP: Array of tags, or a single tag as a string
 .IP \(bu 2
-\fBfilter\fP: \fI\%Filters\fP (if any) to apply to the output (can be tested with \fB\-\-test\-filter\fP)
+\fBfilter\fP: Filters \%<> (if any) to apply to the output (can be tested with \fB\-\-test\-filter\fP)
 .IP \(bu 2
 \fBmax_tries\fP: After this many sequential failed runs, the error will be reported rather than ignored
 .IP \(bu 2
 \fBdiff_tool\fP: Command to a custom tool for generating diff text
 .IP \(bu 2
-\fBdiff_filter\fP: \fI\%Filters\fP (if any) to apply to the diff result (can be tested with \fB\-\-test\-diff\-filter\fP)
-.IP \(bu 2
-\fBtreat_new_as_changed\fP: Will treat jobs that don\(aqt have any historic data as \fBCHANGED\fP instead of \fBNEW\fP (and create a diff for new jobs)
+\fBdiff_filter\fP: Filters \%<> (if any) to apply to the diff result (can be tested with \fB\-\-test\-diff\-filter\fP)
 .IP \(bu 2
 \fBcompared_versions\fP: Number of versions to compare for similarity
 .IP \(bu 2
@@ -272,22 +264,21 @@ stderr: stdout
 .UNINDENT
 .SH SETTING KEYS FOR ALL JOBS AT ONCE
 .sp
-The main \fI\%Configuration\fP file has a \fBjob_defaults\fP
+The main Configuration \%<> file has a \fBjob_defaults\fP
 key that can be used to configure keys for all jobs at once.
 .sp
-See \fBurlwatch\-config(5)\fP for how to configure job defaults.
+See \fBurlwatch\-config(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-config(5)>\fP for how to configure job defaults.
 .SH EXAMPLES
 .sp
-See \fBurlwatch\-cookbook(7)\fP for example job configurations.
+See \fBurlwatch\-cookbook(7) \%<https://\:manpages\:.debian\:.org/\:urlwatch-cookbook(7)>\fP for example job configurations.
 .SH FILES
 .sp
 \fB$XDG_CONFIG_HOME/urlwatch/urls.yaml\fP
 .SH SEE ALSO
 .sp
-\fBurlwatch(1)\fP,
-\fBurlwatch\-intro(5)\fP,
-\fBurlwatch\-filters(5)\fP
-.SH COPYRIGHT
-2024 Thomas Perl
-.\" Generated by docutils manpage writer.
-.
+\fBurlwatch(1) \%<https://\:manpages\:.debian\:.org/\:urlwatch(1)>\fP,
+\fBurlwatch\-intro(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-intro(5)>\fP,
+\fBurlwatch\-filters(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-filters(5)>\fP
+.SH Copyright
+2026 Thomas Perl
+.\" End of generated man page.

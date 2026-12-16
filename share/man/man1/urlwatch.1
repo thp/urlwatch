@@ -1,4 +1,5 @@
-.\" Man page generated from reStructuredText.
+.\" Man page generated from reStructuredText
+.\" by the Docutils 0.22.4 manpage writer.
 .
 .
 .nr rst2man-indent-level 0
@@ -27,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "URLWATCH" "1" "Oct 28, 2024" "urlwatch " "urlwatch  Documentation"
+.TH "URLWATCH" "1" "Dec 16, 2026" "urlwatch 2.30" "urlwatch 2.30 Documentation"
 .SH NAME
 urlwatch \- Monitor webpages and command output for changes
 .SH SYNOPSIS
@@ -35,13 +36,19 @@ urlwatch \- Monitor webpages and command output for changes
 urlwatch [options] [JOB ...]
 .SH DESCRIPTION
 .sp
-urlwatch is intended to help you watch changes in webpages and get
-notified (via e\-mail, in your terminal or through various third party
-services) of any changes. The change notification will include the URL
-that has changed and a unified diff of what has changed.
+urlwatch monitors changes in webpages for you.
 .sp
-See \fBurlwatch\-intro(7)\fP for a quick start guide and tutorial,
-and \fBurlwatch\-cookbook(7)\fP for usage recipes and tricks.
+It can notify you of changes via various methods like e\-mail,
+push notifications, messengers, chats and web hooks.
+.sp
+The change notification will include the URL that has
+changed and a summary (unified diff) of what has changed.
+.sp
+Pages can be filtered before and after comparing to only
+watch the parts of web pages you are interested in.
+.sp
+See \fBurlwatch\-intro(7) \%<https://\:manpages\:.debian\:.org/\:urlwatch-intro(7)>\fP for a quick start guide and tutorial,
+and \fBurlwatch\-cookbook(7) \%<https://\:manpages\:.debian\:.org/\:urlwatch-cookbook(7)>\fP for usage recipes and tricks.
 .sp
 This manpage describes the CLI tool.
 .INDENT 0.0
@@ -113,26 +120,26 @@ list jobs
 add job (key1=value1,key2=value2,...)
 .TP
 .BI \-\-delete \ JOB
-delete job by location or index
+delete job by name, location or index
 .TP
 .BI \-\-enable \ JOB
-enable job by location or index
+enable job by name, location or index
 .TP
 .BI \-\-disable \ JOB
-delete job by location or index
+delete job by name, location or index
 .UNINDENT
 .INDENT 7.0
 .TP
 .B \-\-change_location JOB NEW_LOCATION
-change the location of an existing job by location or index
+change the location of an existing job by name, location or index
 .UNINDENT
 .INDENT 7.0
 .TP
 .BI \-\-test\-filter \ JOB
-test filter output of job by location or index
+test filter output of job by name, location or index
 .TP
 .BI \-\-test\-diff\-filter \ JOB
-test diff filter output of job by location or index (needs at least 2 snapshots)
+test diff filter output of job by name, location or index (needs at least 2 snapshots)
 .TP
 .BI \-\-dump\-history \ JOB
 dump historical cached data for a job
@@ -165,10 +172,10 @@ remove old cache entries, keeping the latest RETAIN_LIMIT (default: 1)
 .INDENT 0.0
 .TP
 .B \fB$XDG_CONFIG_HOME/urlwatch/urls.yaml\fP
-Configured job and filter list, see \fBurlwatch\-jobs(5)\fP and \fBurlwatch\-filters(5)\fP
+Configured job and filter list, see \fBurlwatch\-jobs(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-jobs(5)>\fP and \fBurlwatch\-filters(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-filters(5)>\fP
 .TP
 .B \fB$XDG_CONFIG_HOME/urlwatch/urlwatch.yaml\fP
-Global and reporter settings, see \fBurlwatch\-config(5)\fP and \fBurlwatch\-reporters(5)\fP
+Global and reporter settings, see \fBurlwatch\-config(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-config(5)>\fP and \fBurlwatch\-reporters(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-reporters(5)>\fP
 .TP
 .B \fB$XDG_CONFIG_HOME/urlwatch/hooks.py\fP
 A Python 3 module that can implement new job types, filters and reporters
@@ -178,23 +185,22 @@ A SQLite 3 database (minidb) that contains the state history of jobs (for diffin
 .UNINDENT
 .SH SEE ALSO
 .sp
-\fBurlwatch\-intro(7)\fP,
-\fBurlwatch\-cookbook(7)\fP,
-\fBurlwatch\-deprecated(7)\fP,
-\fBurlwatch\-jobs(5)\fP,
-\fBurlwatch\-filters(5)\fP,
-\fBurlwatch\-config(5)\fP,
-\fBurlwatch\-reporters(5)\fP
+\fBurlwatch\-intro(7) \%<https://\:manpages\:.debian\:.org/\:urlwatch-intro(7)>\fP,
+\fBurlwatch\-cookbook(7) \%<https://\:manpages\:.debian\:.org/\:urlwatch-cookbook(7)>\fP,
+\fBurlwatch\-deprecated(7) \%<https://\:manpages\:.debian\:.org/\:urlwatch-deprecated(7)>\fP,
+\fBurlwatch\-jobs(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-jobs(5)>\fP,
+\fBurlwatch\-filters(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-filters(5)>\fP,
+\fBurlwatch\-config(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-config(5)>\fP,
+\fBurlwatch\-reporters(5) \%<https://\:manpages\:.debian\:.org/\:urlwatch-reporters(5)>\fP
 .SH AUTHOR
 .sp
-Thomas Perl <\fI\%https://thp.io/\fP>
+Thomas Perl <\%<https://\:thp\:.io/>>
 .SH BUG TRACKER
 .sp
-\fI\%https://github.com/thp/urlwatch/issues\fP
+\%<https://\:github\:.com/\:thp/\:urlwatch/\:issues>
 .SH WEBSITE
 .sp
-\fI\%https://thp.io/2008/urlwatch/\fP
-.SH COPYRIGHT
-2024 Thomas Perl
-.\" Generated by docutils manpage writer.
-.
+\%<https://\:thp\:.io/\:2008/\:urlwatch/>
+.SH Copyright
+2026 Thomas Perl
+.\" End of generated man page.

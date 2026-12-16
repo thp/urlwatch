@@ -179,7 +179,7 @@ multiple ways:
   unified line diff content is highlighted in color)
 * ``unified-unescaped``: Like ``unified``, but HTML isn't escaped, and shown inline
   instead (this might give a better preview, but will copy HTML from the page verbatim;
-  before version UNRELEASED this was the default behavior of ``unified``)
+  before version 2.30 this was the default behavior of ``unified``)
 * ``table``: Render a side-by-side table of the contents using
   `difflib.HtmlDiff <https://docs.python.org/3/library/difflib.html#difflib.HtmlDiff>`__
 
