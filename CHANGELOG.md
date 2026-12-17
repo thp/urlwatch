@@ -9,6 +9,7 @@ The format mostly follows [Keep a Changelog](http://keepachangelog.com/en/1.0.0/
 ### Added
 
 - New string `comment` option for jobs, reporters show it between the header and the content (#878 by pabs3)
+- New reporter: `notifly`
 
 ### Fixed
 
