@@ -244,6 +244,9 @@ class HtmlReporter(ReporterBase):
                                          location=job.get_location(),
                                          pretty_name=job.pretty_name())
 
+            if job.comment is not None:
+                yield SafeHtml('<p>{comment}</p>').format(comment=job.comment)
+
             content = self._format_content(job_state, cfg['diff'], cfg['report_new'])
             if content is not None:
                 yield content
@@ -376,6 +379,11 @@ class TextReporter(ReporterBase):
 
         sep = (line_length * '-') or None
         details_part.extend((sep, summary, sep))
+
+        comment = job_state.job.comment
+        if comment is not None:
+            details_part.extend((comment, sep))
+
         if content is not None:
             details_part.extend((content, sep))
         details_part.extend(('', '') if sep else ('',))
@@ -1018,7 +1026,11 @@ class MarkdownReporter(ReporterBase):
         summary_part.append(pretty_summary)
 
         if content is not None:
-            details_part.append(('### ' + summary, content))
+            details_part.append(f'### {summary}')
+            comment = job_state.job.comment
+            if comment is not None:
+                details_part.append(f'\n{comment}')
+            details_part.append(content)
 
         return summary_part, details_part
 
