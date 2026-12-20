@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format mostly follows [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## UNRELEASED
+
+### Fixed
+
+- Stop installing tests as the `urlwatch.tests` package (#879 by Louis Sautier)
+
 ## [2.30] -- 2026-12-16
 
 ### Added
