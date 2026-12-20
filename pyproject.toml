@@ -80,6 +80,7 @@ include = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["lib/urlwatch"]
+exclude = ["/lib/urlwatch/tests"]
 
 [tool.hatch.build.targets.wheel.shared-data]
 "share/man/man1" = "share/man/man1"
