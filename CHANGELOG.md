@@ -10,6 +10,10 @@ The format mostly follows [Keep a Changelog](http://keepachangelog.com/en/1.0.0/
 
 - New string `comment` option for jobs, reporters show it between the header and the content (#878 by pabs3)
 
+### Fixed
+
+- Stop installing tests as the `urlwatch.tests` package (#879 by Louis Sautier)
+
 ## [2.30] -- 2026-12-16
 
 ### Added
