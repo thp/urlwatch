@@ -96,6 +96,7 @@ At the moment, the following reporters are built-in:
 - **mailgun**: Send e-mail via the Mailgun service
 - **matrix**: Send a message to a room using the Matrix protocol
 - **mattermost**: Send a message to a Mattermost channel
+- **notifly**: Trigger a workflow on Notifly
 - **prowl**: Send a detailed notification via prowlapp.com
 - **pushbullet**: Send summary via pushbullet.com
 - **pushover**: Send summary via pushover.net
@@ -300,6 +301,27 @@ Here is a sample configuration:
        new: low
        changed: max
        error: high
+
+Notifly
+-------
+
+[Notifly](https://notifly.io) is a notification service. A workflow on Notifly can deliver a message by e-mail, SMS, push or chat.
+
+urlwatch triggers one workflow run per report entry. To set it up:
+
+1. Create an API key in the Notifly dashboard and a subscriber to notify.
+2. Create a workflow whose templates use `{{payload.title}}` and `{{payload.body}}`. The payload also has `status` (`new`, `changed`, `unchanged` or `error`) and, for URL jobs, `url`.
+3. Put the key, the workflow's identifier and the subscriber's ID into the configuration.
+
+Here is a sample configuration:
+
+.. code:: yaml
+
+   notifly:
+     enabled: true
+     api_key: "ApiKeyFromTheDashboard"
+     workflow: "urlwatch-change"
+     subscriber_id: "my-subscriber"
 
 IFTTT
 -----

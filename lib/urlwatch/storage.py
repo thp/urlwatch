@@ -170,6 +170,12 @@ DEFAULT_CONFIG = {
             },
             'authorization': None,
         },
+        'notifly': {
+            'enabled': False,
+            'api_key': '',
+            'workflow': '',
+            'subscriber_id': '',
+        },
         'matrix': {
             'enabled': False,
             'homeserver': '',
