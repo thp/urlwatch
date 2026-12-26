@@ -360,3 +360,38 @@ striplines:
   filter: striplines
   data: "  The rose is red;   \n\nthe violet's blue.\nSugar is sweet,       \nand so are you.   "
   expected_result: "The rose is red;\n\nthe violet's blue.\nSugar is sweet,\nand so are you."
+csv2text_header:
+  filter:
+    - csv2text:
+        format_message: 'Mr {name} works at {company}'
+        has_header: true
+  data: "Name,Company\nSmith,Initech\nDoe,Initech\n"
+  expected_result: |-
+    Mr Smith works at Initech
+    Mr Doe works at Initech
+csv2text_ignore_header:
+  filter:
+    - csv2text:
+        format_message: 'Mr {0} works at {1}'
+        has_header: true
+        ignore_header: true
+  data: "Name,Company\nSmith,Initech\nDoe,Initech\n"
+  expected_result: |-
+    Mr Smith works at Initech
+    Mr Doe works at Initech
+csv2text_no_header:
+  filter:
+    - csv2text:
+        format_message: 'Mr {0} works at {1}'
+        has_header: false
+  data: "Smith,Initech\nDoe,Initech"
+  expected_result: |-
+    Mr Smith works at Initech
+    Mr Doe works at Initech
+csv2text_empty:
+  filter:
+    - csv2text:
+        format_message: 'Mr {name} works at {company}'
+        has_header: true
+  data: ""
+  expected_result: ""
