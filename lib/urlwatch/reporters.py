@@ -144,9 +144,12 @@ class ReporterBase(object, metaclass=TrackSubClasses):
             if cfg.get('enabled', False):
                 any_enabled = True
                 logger.info('Submitting with %s (%r)', name, subclass)
-                base_config = subclass.get_base_config(report)
+                separate = subclass.get_base_config(report).get('separate', False)
+                # Multipart mail has both a text and an HTML body.
+                if name == 'mailgun' or (name == 'email' and cfg.get('html')):
+                    separate = separate or report.config['report']['html'].get('separate', False)
                 matching_job_states = filter_by_tags(job_states, cfg.get("tags"))
-                if base_config.get('separate', False):
+                if cfg.get('separate', separate):
                     for job_state in matching_job_states:
                         subclass(report, cfg, [job_state], duration, len(job_states)).submit()
                         job_state.reported_count = job_state.reported_count + 1
