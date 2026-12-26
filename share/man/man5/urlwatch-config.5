@@ -123,9 +123,10 @@ markdown
 \fBNote:\fP
 .INDENT 0.0
 .INDENT 3.5
-Setting the \fIemail\fP reporter\(aqs \fIhtml\fP option to \fItrue\fP will cause it to
-inherit from the \fIhtml\fP configuration. The mailgun reporter uses HTML
-e\-mails by default.
+A reporter\(aqs own \fBseparate\fP setting overrides the inherited value.
+The \fBemail\fP reporter with \fBhtml: true\fP and the \fBmailgun\fP reporter
+send both text and HTML. They send one message per job if either
+\fBtext.separate\fP or \fBhtml.separate\fP is true, unless overridden.
 .UNINDENT
 .UNINDENT
 .sp
