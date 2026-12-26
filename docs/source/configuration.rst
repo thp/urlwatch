@@ -91,9 +91,10 @@ settings will apply to all descendent reporters:
 .. inheritance-ascii-tree:: urlwatch.reporters.ReporterBase
 
 .. note::
-   Setting the `email` reporter's `html` option to `true` will cause it to
-   inherit from the `html` configuration. The mailgun reporter uses HTML
-   e-mails by default.
+   A reporter's own ``separate`` setting overrides the inherited value.
+   The ``email`` reporter with ``html: true`` and the ``mailgun`` reporter
+   send both text and HTML. They send one message per job if either
+   ``text.separate`` or ``html.separate`` is true, unless overridden.
 
 Here is an example configuration that reports on standard
 output in color, as well as HTML e-mail using ``sendmail``:
