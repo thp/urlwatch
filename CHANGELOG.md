@@ -13,7 +13,7 @@ The format mostly follows [Keep a Changelog](http://keepachangelog.com/en/1.0.0/
 ### Fixed
 
 - Stop installing tests as the `urlwatch.tests` package (#879 by Louis Sautier)
-- Fix the `csv2text` filter for data without a header, data ending in a newline and when `ignore_header` is not set
+- Fix the `csv2text` filter for data without a header, data ending in a newline and when `ignore_header` is not set (#882 by tm-droid)
 
 ## [2.30] -- 2026-12-16
 
