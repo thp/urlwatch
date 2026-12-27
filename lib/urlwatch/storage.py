@@ -137,6 +137,11 @@ DEFAULT_CONFIG = {
             'monospace': False,
             'silent': False,
         },
+        'wxpusher': {
+            'enabled': False,
+            'spt_env': 'WXPUSHER_SPT',
+            'mode': 'counts',
+        },
         'slack': {
             'enabled': False,
             'webhook_url': '',

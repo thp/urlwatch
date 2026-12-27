@@ -103,6 +103,7 @@ At the moment, the following reporters are built-in:
 - **slack**: Send a message to a Slack channel
 - **stdout**: Print summary on stdout (the console)
 - **telegram**: Send a message using Telegram
+- **wxpusher**: Send a notification with a WxPusher Simple Push Token
 - **xmpp**: Send a message using the XMPP Protocol
 
 .. To convert the "urlwatch --features" output, use:
@@ -197,6 +198,44 @@ file as ``chat_id``. You may add multiple chat IDs as a YAML list:
      enabled: true
 
 Don’t forget to also enable the reporter.
+
+WxPusher
+--------
+
+Create a Simple Push Token (SPT) for your own recipient in WxPusher.
+Set the environment variable ``WXPUSHER_SPT`` to that token in the
+environment running urlwatch, including when scheduled. Use only trusted
+jobs and hooks, since subprocesses can inherit environment variables.
+
+Use ``urlwatch --edit-config`` to add the following entry under ``report``.
+
+.. code:: yaml
+
+   wxpusher:
+     enabled: true
+     spt_env: WXPUSHER_SPT
+     mode: counts
+
+Set ``spt_env`` to the variable name. Keep the token out of the file.
+Use a different variable per recipient when configuring multiple reporters.
+
+The ``mode`` setting controls which details are shared.
+
+* ``counts`` (default) sends only totals by status, e.g.
+  ``urlwatch: 1 changed, 2 error``.
+* ``names`` also lists the status and explicit ``name`` of each named job.
+  Unnamed jobs contribute to the counts without disclosing URLs or commands.
+* ``text`` uses the regular text report. This may send private information
+  such as URLs, commands, page contents, diffs and error messages to
+  WxPusher. Review the text output before choosing this mode.
+
+The reporter honors the display and tag filters. Each message is limited
+to 2,000 characters, ending in an ellipsis if truncated. To send a real
+test notification, run ``urlwatch --test-reporter wxpusher`` with a single
+enabled configuration and no tag filter. Verify receipt on your device.
+Failures are logged so that other reporters can still run. Check the
+log even if urlwatch exits successfully. An accepted request does not
+guarantee device delivery.
 
 Slack
 -----

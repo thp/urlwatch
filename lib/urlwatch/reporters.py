@@ -34,10 +34,12 @@ import functools
 import html
 import itertools
 import logging
+import os
 import re
 import subprocess
 import sys
 import time
+from collections import Counter
 from collections.abc import Mapping
 
 import requests
@@ -709,6 +711,75 @@ class TelegramReporter(TextReporter):
                 "Failed to parse telegram response. HTTP status code: {0}, content: {1}".format(result.status_code,
                                                                                                 result.content))
         return result
+
+
+class WxPusherReporter(TextReporter):
+    """Send a notification with a WxPusher Simple Push Token"""
+
+    __kind__ = 'wxpusher'
+    MAX_LENGTH = 2000
+
+    def _message(self):
+        mode = self.config.get('mode', 'counts')
+        if mode == 'text':
+            return '\n'.join(super().submit())
+        if mode not in ('counts', 'names'):
+            logger.error('WxPusher mode must be counts, names or text')
+            return ''
+
+        states = list(self.report.get_filtered_job_states(self.job_states))
+        if not states:
+            return ''
+        counts = Counter(state.verb for state in states)
+        lines = ['urlwatch: ' + ', '.join(f'{count} {verb}' for verb, count in counts.items())]
+        if mode == 'names':
+            # pretty_name() falls back to the URL or command for unnamed jobs.
+            lines.extend(f'{state.verb.upper()}: {state.job.name}' for state in states if state.job.name)
+        return '\n'.join(lines)
+
+    @staticmethod
+    def _accepted(result):
+        return isinstance(result, dict) and result.get('code') == 1000 and result.get('success', True) is True
+
+    def submit(self):
+        text = self._message()
+        if not text:
+            return
+
+        variable = self.config.get('spt_env', 'WXPUSHER_SPT')
+        if not isinstance(variable, str) or not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', variable):
+            logger.error('Set WxPusher spt_env to the name of an environment variable')
+            return
+        token = os.getenv(variable, '').strip()
+        if not re.fullmatch(r'SPT_[A-Za-z0-9_-]+', token):
+            logger.error('Missing or invalid WxPusher Simple Push Token in the configured environment variable')
+            return
+
+        if len(text) > self.MAX_LENGTH:
+            text = text[:self.MAX_LENGTH - 1] + '…'
+        try:
+            response = requests.post(
+                'https://wxpusher.zjiecode.com/api/send/message/simple-push',
+                json={'spt': token, 'content': text, 'contentType': 1},
+                allow_redirects=False,
+                timeout=10,
+            )
+            if response.status_code != requests.codes.ok:
+                logger.error('WxPusher returned HTTP %s', response.status_code)
+                return
+            result = response.json()
+        except (requests.RequestException, ValueError):
+            # A response or request exception can contain the token or report.
+            logger.error('WxPusher request failed or returned invalid JSON')
+            return
+
+        # The request may succeed while the individual recipient fails.
+        if not self._accepted(result):
+            logger.error('WxPusher did not accept the request')
+            return
+        recipients = result.get('data')
+        if not isinstance(recipients, list) or len(recipients) != 1 or not self._accepted(recipients[0]):
+            logger.error('WxPusher did not confirm acceptance for one recipient')
 
 
 class SlackReporter(TextReporter):
