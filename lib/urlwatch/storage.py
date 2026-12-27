@@ -56,7 +56,7 @@ except ImportError:
     pwd = None
 
 from .filters import FilterBase
-from .jobs import JobBase, ShellJob, UrlJob
+from .jobs import ContextJob, JobBase, ShellJob, UrlJob
 from .util import atomic_rename, edit_file
 
 logger = logging.getLogger(__name__)
@@ -342,8 +342,8 @@ class UrlsBaseFileStorage(BaseTextualFileStorage, metaclass=ABCMeta):
     def load_secure(self):
         jobs = self.load()
 
-        def is_shell_job(job):
-            if isinstance(job, ShellJob):
+        def requires_trusted_file(job):
+            if isinstance(job, (ShellJob, ContextJob)):
                 return True
 
             for filter_kind, subfilter in FilterBase.normalize_filter_list(job.filter):
@@ -355,12 +355,12 @@ class UrlsBaseFileStorage(BaseTextualFileStorage, metaclass=ABCMeta):
 
             return False
 
-        # Security checks for shell jobs - only execute if the current UID
+        # Security checks for commands and paid requests - only execute if the current UID
         # is the same as the file/directory owner and only owner can write
         shelljob_errors = self.shelljob_security_checks()
-        if shelljob_errors and any(is_shell_job(job) for job in jobs):
-            print(('Removing shell jobs, because %s' % (' and '.join(shelljob_errors),)))
-            jobs = [job for job in jobs if not is_shell_job(job)]
+        if shelljob_errors and any(requires_trusted_file(job) for job in jobs):
+            print(('Removing shell or Context.dev jobs, because %s' % (' and '.join(shelljob_errors),)))
+            jobs = [job for job in jobs if not requires_trusted_file(job)]
 
         return jobs
 

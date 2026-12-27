@@ -66,6 +66,37 @@ Job-specific optional keys:
 (Note: ``url`` implies ``kind: url``)
 
 
+Context.dev
+-----------
+
+Use this job only for a public HTTPS page you are authorized to share.
+Each enabled run sends the full destination to Context.dev and requests
+fresh main-content Markdown. Your account may be charged for each request.
+Use an ordinary URL job if the page does not need external processing.
+
+.. code-block:: yaml
+
+    name: "Public documentation"
+    context_url: "https://urlwatch.readthedocs.io/en/latest/"
+    enabled: false
+
+Supply your own key through the ``CONTEXT_DEV_API_KEY`` environment variable
+of the urlwatch process. Never put credentials in the job or URL. Run with
+trusted configuration, hooks and shell commands, as subprocesses inherit
+the environment. Change ``enabled`` to ``true`` to opt in.
+
+Use a public DNS name followed by a slash and a simple path. Queries,
+fragments, embedded credentials, ports and IP literals are unsupported.
+Local DNS checks cannot verify what the provider resolves. Use only
+public paths without private identifiers. The API connection is direct
+over HTTPS and does not follow redirects. No extra CLI or package is needed.
+
+Responses over 2 MiB, incomplete outputs, changed destination URLs and
+blank Markdown produce errors. Socket operations time out after 45 seconds
+and the collector checks a 55-second deadline between reads. The usual
+filters apply to the Markdown. History is separate from ordinary URL jobs.
+
+
 Browser
 -------
 

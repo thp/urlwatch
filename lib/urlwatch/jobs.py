@@ -43,6 +43,7 @@ from requests.packages.urllib3.exceptions import InsecureRequestWarning
 
 import urlwatch
 
+from . import context_dev
 from .filters import FilterBase
 from .util import TrackSubClasses, should_ignore_http_code
 
@@ -232,6 +233,28 @@ class Job(JobBase):
             self._tags = frozenset([value])
         else:
             self._tags = frozenset(value)
+
+
+class ContextJob(Job):
+    """Collect a public HTTPS page as Markdown via Context.dev"""
+
+    __kind__ = 'context'
+    __required__ = ('context_url',)
+
+    def get_location(self):
+        return self.user_visible_url or self.context_url
+
+    def set_base_location(self, location):
+        self.context_url = location
+
+    def get_guid(self):
+        # Keep raw URL and Markdown snapshots separate for the same page.
+        return hashlib.sha1(('context:' + self.context_url).encode('utf-8')).hexdigest()
+
+    def retrieve(self, job_state):
+        if not self.is_enabled():
+            raise ValueError('Context.dev job disabled')
+        return context_dev.collect(self.context_url)
 
 
 class ShellJob(Job):
