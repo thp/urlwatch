@@ -154,3 +154,67 @@ def test_ordinary_job(transport, monkeypatch):
     assert request.call_args.kwargs['url'] == URL
     assert 'fixture-value' not in repr(request.call_args)
     transport[0].assert_not_called()
+
+
+def test_string_false_does_not_charge(transport):
+    job = JobBase.unserialize({'context_url': URL, 'enabled': 'false'})
+    assert not job.is_enabled()
+    with pytest.raises(ValueError, match='disabled'):
+        job.retrieve(None)
+    transport[0].assert_not_called()
+
+
+@pytest.mark.parametrize('suffix', ['../other', './other', 'a' * 2049])
+def test_ambiguous_or_long_path(transport, suffix):
+    with pytest.raises(ValueError):
+        context_dev.collect(URL + suffix)
+    transport[0].assert_not_called()
+
+
+def test_mixed_dns(transport, monkeypatch):
+    answers = [(None,) * 4 + ((ip, 443),) for ip in ('8.8.8.8', '10.1.2.3')]
+    monkeypatch.setattr(context_dev.socket, 'getaddrinfo', lambda *a, **kw: answers)
+    with pytest.raises(ValueError):
+        context_dev.collect(URL)
+    transport[0].assert_not_called()
+
+
+def test_late_eof(transport, monkeypatch):
+    ticks = iter([0, 1, 56])
+    monkeypatch.setattr(context_dev, 'time', MagicMock(monotonic=lambda: next(ticks)))
+    transport[1].read1 = io.BytesIO(json.dumps(page()).encode()).read1
+    with pytest.raises(ValueError):
+        context_dev.collect(URL)
+
+
+def test_declared_size(transport):
+    transport[1].length = context_dev.MAX_BYTES + 1
+    with pytest.raises(ValueError):
+        context_dev.collect(URL)
+    transport[1].read1.assert_not_called()
+
+
+def test_report_only_consumed_credits(transport, caplog):
+    sample = page() | {'key_metadata': {'credits_consumed': 1, 'credits_remaining': 34567}}
+    transport[1].read1 = io.BytesIO(json.dumps(sample).encode()).read1
+    with caplog.at_level('DEBUG', logger='urlwatch.context_dev'):
+        assert context_dev.collect(URL) == '# Stable'
+    assert 'credits consumed: 1' in caplog.text
+    assert 'fixture-value' not in caplog.text
+    assert '34567' not in caplog.text
+
+
+def test_same_target_separate_history(tmp_path):
+    from urlwatch.storage import CacheMiniDBStorage
+
+    raw = JobBase.unserialize({'url': URL})
+    rendered = JobBase.unserialize({'context_url': URL})
+    cache = CacheMiniDBStorage(str(tmp_path / 'cache.db'))
+    try:
+        cache.save(raw, raw.get_guid(), '<h1>First</h1>', 100, 0, 'first')
+        assert cache.load(rendered, rendered.get_guid())[0] is None
+        cache.save(rendered, rendered.get_guid(), '# Second', 101, 0, None)
+        assert cache.load(raw, raw.get_guid())[0] == '<h1>First</h1>'
+        assert cache.load(rendered, rendered.get_guid())[0] == '# Second'
+    finally:
+        cache.close()

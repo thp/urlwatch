@@ -241,6 +241,10 @@ class ContextJob(Job):
     __kind__ = 'context'
     __required__ = ('context_url',)
 
+    def is_enabled(self):
+        # A quoted YAML "false" must never trigger a paid request.
+        return self.enabled is None or self.enabled is True
+
     def get_location(self):
         return self.user_visible_url or self.context_url
 

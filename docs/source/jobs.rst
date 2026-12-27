@@ -85,7 +85,8 @@ of the urlwatch process. Never put credentials in the job or URL. Run with
 trusted configuration, hooks and shell commands, as subprocesses inherit
 the environment. Change ``enabled`` to ``true`` to opt in.
 
-Use a public DNS name followed by a slash and a simple path. Queries,
+Use a public DNS name followed by a slash and a simple path without
+``.`` or ``..`` segments. The URL limit is 2048 characters. Queries,
 fragments, embedded credentials, ports and IP literals are unsupported.
 Local DNS checks cannot verify what the provider resolves. Use only
 public paths without private identifiers. The API connection is direct
