@@ -1265,6 +1265,7 @@ class NotiflyReporter(TextReporter):
     def submit(self):
         report_new = self.get_base_config(self.report)['report_new']
         url = 'https://api.notifly.io/v1/events/trigger'
+        workflow = self.config['workflow']
         headers = {'Authorization': 'ApiKey {}'.format(self.config['api_key'])}
 
         for job_state in self.report.get_filtered_job_states(self.job_states):
@@ -1278,14 +1279,14 @@ class NotiflyReporter(TextReporter):
 
             try:
                 r = requests.post(url, headers=headers, json={
-                    'name': self.config['workflow'],
+                    'name': workflow,
                     'to': {'subscriberId': self.config['subscriber_id']},
                     'payload': payload,
                 })
                 r.raise_for_status()
                 # Notifly answers 201 even if the workflow did not run
                 data = r.json().get('data', {})
-                if not (data.get('acknowledged') is True and data.get('status') == 'processed'):
-                    logger.error(f"Notifly did not run workflow '{self.config['workflow']}': {data}")
+                if not (data.get('acknowledged') and data.get('status') == 'processed'):
+                    logger.error(f"Notifly did not run workflow '{workflow}': {data}")
             except Exception:  # catch any error so other job states aren't affected if triggering fails
-                logger.exception(f"Failed to trigger Notifly workflow '{self.config['workflow']}'")
+                logger.exception(f"Failed to trigger Notifly workflow '{workflow}'")
