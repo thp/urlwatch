@@ -267,7 +267,7 @@ class HtmlReporter(ReporterBase):
 
         wrap = '<span class="{style}">{line}</span>'
         if escape_html:
-            wrap = SafeHtml(wrap)
+            result = html.escape(result)
 
         result = re.sub(r'^([-+]).*$', lambda x: wrap.format(line=x.group(0), style=diff_mapping[x.group(1)]), result, flags=re.MULTILINE)
         result = re.sub(WDIFF_ADDED_RE, lambda x: wrap.format(line=x.group(0), style="diff_add"), result, flags=re.MULTILINE + re.DOTALL)
