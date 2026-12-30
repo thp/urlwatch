@@ -350,15 +350,15 @@ class Csv2TextFilter(FilterBase):
             has_header = has_header_config
 
         reader = csv.reader(data.split('\n'))
-        data_list = list(reader)
+        # The reader returns empty lines (such as after the final newline) as empty rows
+        data_list = [row for row in reader if row]
         header = None
 
-        if has_header:
-            header = data_list.pop(0)
+        if has_header and data_list:
+            header = [i.lower() for i in data_list.pop(0)]
 
-        header = [i.lower() for i in header]
         message = subfilter['format_message']
-        ignore_header = subfilter['ignore_header']
+        ignore_header = subfilter.get('ignore_header', False)
 
         lines = []
         for i in data_list:
