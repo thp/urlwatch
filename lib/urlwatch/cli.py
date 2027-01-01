@@ -37,10 +37,7 @@ import sys
 
 from platformdirs import PlatformDirs
 
-from urlwatch.command import UrlwatchCommand
 from urlwatch.config import CommandConfig
-from urlwatch.main import Urlwatch
-from urlwatch.storage import CacheMiniDBStorage, CacheRedisStorage, UrlsYaml, YamlConfigStorage
 
 pkgname = 'urlwatch'
 urlwatch_dir = os.path.expanduser(os.path.join('~', '.' + pkgname))
@@ -90,6 +87,12 @@ def main():
     command_config = CommandConfig(sys.argv[1:], pkgname, urlwatch_dir, prefix,
                                    config_file, urls_file, hooks_file, cache_file, False)
     setup_logger(command_config.verbose)
+
+    # Import these after logging is configured so TrackSubClasses registration
+    # messages are emitted when --verbose is used
+    from urlwatch.command import UrlwatchCommand
+    from urlwatch.main import Urlwatch
+    from urlwatch.storage import CacheMiniDBStorage, CacheRedisStorage, UrlsYaml, YamlConfigStorage
 
     # setup storage API
     config_storage = YamlConfigStorage(command_config.config)

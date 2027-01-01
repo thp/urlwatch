@@ -15,6 +15,7 @@ The format mostly follows [Keep a Changelog](http://keepachangelog.com/en/1.0.0/
 - Stop installing tests as the `urlwatch.tests` package (#879 by Louis Sautier)
 - Fix the `csv2text` filter for data without a header, data ending in a newline and when `ignore_header` is not set (#882 by tm-droid)
 - Fix HTML reporter diff type `unified` not escaping unchanged text (#855)
+- Show `TrackSubClasses` registration messages when running with `--verbose` (#888 by Derek)
 
 ## [2.30] -- 2026-12-16
 
