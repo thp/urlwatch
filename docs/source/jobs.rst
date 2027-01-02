@@ -59,6 +59,11 @@ Job-specific optional keys:
 - ``timeout``: Override the default socket timeout (see :ref:`advanced_topics`)
 - ``ignore_connection_errors``: Ignore (temporary) connection errors (see :ref:`advanced_topics`)
 - ``ignore_http_error_codes``: List of HTTP errors to ignore (see :ref:`advanced_topics`)
+- ``allow_http_response_codes``: For URL jobs only, process matching HTTP error bodies
+  through normal filtering, comparison and reporting. Use a code (``404``), a family
+  (``4xx``), a list (``[404, 5xx]``) or a comma-separated string (``"404, 503"``).
+  By default no errors are allowed. Allowed codes take precedence over
+  ``ignore_http_error_codes``. Other errors and 304 responses keep their usual handling.
 - ``ignore_timeout_errors``: Do not report errors when the timeout is hit
 - ``ignore_too_many_redirects``: Ignore redirect loops (see :ref:`advanced_topics`)
 - ``ignore_incomplete_reads``: Ignore incomplete HTTP responses (see :ref:`advanced_topics`)
