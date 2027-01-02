@@ -311,8 +311,8 @@ class UrlwatchCommand:
 
             chats = {}
             for chat_info in requests.get('https://api.telegram.org/bot{}/getUpdates'.format(bot_token)).json()['result']:
-                chat = chat_info['message']['chat']
-                if chat['type'] == 'private':
+                chat = chat_info.get('message', {}).get('chat')
+                if chat is not None and chat['type'] == 'private':
                     chats[str(chat['id'])] = ' '.join((chat['first_name'], chat['last_name'])) if 'last_name' in chat else chat['first_name']
 
             if not chats:
