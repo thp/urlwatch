@@ -288,6 +288,7 @@ class UrlJob(Job):
     __required__ = ('url',)
     __optional__ = ('cookies', 'data', 'json', 'method', 'ssl_no_verify', 'ignore_cached', 'http_proxy',
                     'https_proxy', 'headers', 'ignore_connection_errors', 'ignore_http_error_codes', 'encoding',
+                    'allow_http_response_codes',
                     'timeout', 'ignore_timeout_errors', 'ignore_too_many_redirects', 'ignore_incomplete_reads')
 
     CHARSET_RE = re.compile('text/(html|plain); charset=([^;]*)')
@@ -365,7 +366,11 @@ class UrlJob(Job):
                                     proxies=proxies,
                                     timeout=timeout)
 
-        response.raise_for_status()
+        try:
+            response.raise_for_status()
+        except requests.HTTPError:
+            if not should_ignore_http_code(response.status_code, self.allow_http_response_codes):
+                raise
         if response.status_code == requests.codes.not_modified:
             raise NotModifiedError()
 

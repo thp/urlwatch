@@ -2,8 +2,10 @@ import contextlib
 import os
 import sys
 import tempfile
+from types import SimpleNamespace
 
 import pytest
+import requests
 
 from urlwatch import storage
 from urlwatch.config import CommandConfig
@@ -356,3 +358,31 @@ def test_browser_job_ignores_http_error(
     job_state.process()
     assert bool(job_state.exception) == expect_error
     assert job_state.error_ignored == expect_ignored
+
+
+def test_allowed_http_filter_and_cache(tmp_path, monkeypatch):
+    urls = tmp_path / 'urls.yaml'
+    urls.write_text('url: https://example.invalid/\nallow_http_response_codes: 404\nfilter:\n  - strip\n')
+    config = os.path.join(here, 'data', 'urlwatch.yaml')
+    cache = str(tmp_path / 'cache.db')
+    settings = ConfigForTest(config, str(urls), cache, '', False)
+    bodies = iter([b'  first ', b'first\n', b'second'])
+
+    def request(**kwargs):
+        response = requests.Response()
+        response.status_code = 404
+        response._content = next(bodies)
+        return response
+
+    monkeypatch.setattr('urlwatch.jobs.requests.request', request)
+    with contextlib.closing(CacheMiniDBStorage(cache)) as database:
+        watcher = Urlwatch(settings, YamlConfigStorage(config), database, UrlsYaml(str(urls)))
+        monkeypatch.setattr('urlwatch.handler.ReporterBase.submit_all', lambda *args: True)
+        # MiniDB stores whole seconds, so give each run a distinct cache timestamp.
+        for now, verb in enumerate(('new', 'unchanged', 'changed'), start=1_700_000_000):
+            monkeypatch.setattr('urlwatch.handler.time', SimpleNamespace(time=lambda now=now: now))
+            watcher.run_jobs()
+            assert watcher.report.job_states[-1].verb == verb
+        last = watcher.report.job_states[-1]
+        assert (last.old_data, last.new_data) == ('first', 'second')
+        assert database.load(last.job, last.job.get_guid())[0] == 'second'
