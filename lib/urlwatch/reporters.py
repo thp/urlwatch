@@ -647,6 +647,79 @@ class MailGunReporter(TextReporter):
         return result
 
 
+class MailKiteReporter(TextReporter):
+    """Send e-mail via the MailKite service"""
+
+    __kind__ = 'mailkite'
+
+    def submit(self):
+        api_key = self.config['api_key']
+        from_name = self.config['from_name']
+        from_mail = self.config['from_mail']
+        to = self.config['to']
+
+        filtered_job_states = list(self.report.get_filtered_job_states(self.job_states))
+        subject_args = {
+            'count': len(filtered_job_states),
+            'jobs': ', '.join(job_state.job.pretty_name() for job_state in filtered_job_states),
+        }
+        subject = self.config['subject'].format(**subject_args)
+
+        body_text = '\n'.join(super().submit())
+        body_html = '\n'.join(self.convert(HtmlReporter).submit())
+
+        if not body_text:
+            logger.debug('Not calling MailKite API (no changes)')
+            return
+
+        payload = {
+            'from': '{0} <{1}>'.format(from_name, from_mail) if from_name else from_mail,
+            'to': to,
+            'subject': subject,
+            'text': body_text,
+            'html': body_html,
+        }
+
+        logger.debug("Sending MailKite request to '%s'", to)
+        try:
+            result = requests.post(
+                'https://api.mailkite.dev/v1/send',
+                headers={'Authorization': 'Bearer {0}'.format(api_key)},
+                json=payload,
+            )
+        except requests.RequestException:
+            logger.error('Failed to send MailKite request', exc_info=True)
+            return
+
+        try:
+            json_res = result.json()
+        except ValueError:
+            logger.error(
+                'Failed to parse MailKite response. HTTP status code: %s, content: %s',
+                result.status_code,
+                result.content,
+            )
+            return result
+
+        if result.ok:
+            if isinstance(json_res, Mapping):
+                logger.info(
+                    "MailKite response: id '%s', status '%s'",
+                    json_res.get('id'),
+                    json_res.get('status'),
+                )
+            else:
+                logger.info('MailKite response: %s', json_res)
+        else:
+            if isinstance(json_res, Mapping):
+                error = json_res.get('error') or json_res.get('message') or json_res
+            else:
+                error = json_res
+            logger.error('MailKite error (HTTP %s): %s', result.status_code, error)
+
+        return result
+
+
 class TelegramReporter(TextReporter):
     """Send a message using Telegram"""
     MAX_LENGTH = 4096

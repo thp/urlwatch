@@ -186,6 +186,14 @@ DEFAULT_CONFIG = {
             'to': '',
             'subject': '{count} changes: {jobs}'
         },
+        'mailkite': {
+            'enabled': False,
+            'api_key': '',
+            'from_mail': '',
+            'from_name': '',
+            'to': '',
+            'subject': '{count} changes: {jobs}',
+        },
         'ifttt': {
             'enabled': False,
             'key': '',

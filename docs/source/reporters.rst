@@ -94,6 +94,7 @@ At the moment, the following reporters are built-in:
 - **ntfy**: Send messages to a ntfy server
 - **ifttt**: Send summary via IFTTT
 - **mailgun**: Send e-mail via the Mailgun service
+- **mailkite**: Send e-mail via the MailKite service
 - **matrix**: Send a message to a room using the Matrix protocol
 - **mattermost**: Send a message to a Mattermost channel
 - **prowl**: Send a detailed notification via prowlapp.com
@@ -149,6 +150,27 @@ Pushbullet
 Pushbullet notifications are configured similarly to Pushover (see
 above). You’ll need to add to the config your Pushbullet Access Token,
 which you can generate at https://www.pushbullet.com/#settings
+
+MailKite
+--------
+
+`MailKite <https://mailkite.dev/>`__ is an e-mail API service. To send change
+notifications with it, create an API key and verify the sending domain in
+MailKite. Both plain-text and HTML versions of the report are sent. Sample
+configuration:
+
+.. code:: yaml
+
+   mailkite:
+     enabled: true
+     api_key: 'YOUR_API_KEY'
+     from_name: 'urlwatch'
+     from_mail: 'urlwatch@example.com'
+     to: 'you@example.com'
+     subject: '{count} changes: {jobs}'
+
+The ``subject`` option supports the ``{count}`` and ``{jobs}`` placeholders.
+Multiple recipients can be passed as a YAML list.
 
 Telegram
 --------
